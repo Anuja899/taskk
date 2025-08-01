@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dynamic Form</title>
+</head>
+<body>
+
+  <h2>Avhad Enterprises Form</h2>
+
+  <div id="sections">
+    <div class="section">
+      <p><input type="text" placeholder="Title"></p>
+      <p><textarea placeholder="Description"></textarea></p>
+      <p><input type="file"></p>
+    </div>
+  </div>
+
+  <button onclick="addSection()">Add Section</button>
+  <button onclick="submitData()">Submit</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    function addSection() {
+      let section = document.createElement("div");
+      section.className = "section";
+      section.innerHTML = `
+        <p><input type="text" placeholder="Title"></p>
+        <p><textarea placeholder="Description"></textarea></p>
+        <p><input type="file"></p>
+      `;
+      document.getElementById("sections").appendChild(section);
+    }
+
+    function submitData() {
+      let allSections = document.querySelectorAll(".section");
+      let data = [];
+
+      allSections.forEach(sec => {
+        let title = sec.querySelector('input[type="text"]').value;
+        let desc = sec.querySelector('textarea').value;
+        let img = sec.querySelector('input[type="file"]').files[0];
+        let imageName = img ? img.name : null;
+
+        data.push({ title, description: desc, image: imageName });
+      });
+
+      document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+
+</body>
+</html>
+
+!
